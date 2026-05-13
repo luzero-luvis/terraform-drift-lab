@@ -1,0 +1,107 @@
+# -------------------------------------------------------
+# Terraform files to NEVER commit to git
+# -------------------------------------------------------
+
+# ".terraform" folder = downloaded provider plugins
+# This folder is created when you run "terraform init"
+# It contains the AWS plugin binary (very large file, 100MB+)
+# Everyone generates this locally — no need to commit it
+.terraform/
+
+# ".terraform.lock.hcl" = exact version of plugins downloaded
+# OPTIONAL: some teams commit this to pin exact plugin versions
+# We exclude it here for simplicity in learning
+.terraform.lock.hcl
+
+# "terraform.tfstate" = the state file (when stored locally)
+# NEVER commit this — it contains sensitive data:
+#   - IP addresses
+#   - resource IDs
+#   - sometimes passwords and secrets in plain text
+# We use S3 backend so this should not exist locally anyway
+terraform.tfstate
+
+# "terraform.tfstate.backup" = backup of previous state
+# Same reason as above — contains sensitive data
+terraform.tfstate.backup
+
+# "*.tfstate" = catch any other state files with different names
+*.tfstate
+
+# "*.tfstate.*" = catch state backups like terraform.tfstate.1234
+*.tfstate.*
+
+# -------------------------------------------------------
+# Terraform variable files that may contain secrets
+# -------------------------------------------------------
+
+# "*.tfvars" = variable files
+# These often contain real values like:
+#   db_password = "mysecretpassword"
+#   api_key     = "abc123"
+# NEVER commit these
+*.tfvars
+
+# "*.tfvars.json" = same but in JSON format
+*.tfvars.json
+
+# EXCEPTION: files ending in .example ARE safe to commit
+# They show the format without real values
+# Example: token.auto.tfvars.example
+!*.tfvars.example
+!*.tfvars.json.example
+
+# -------------------------------------------------------
+# Crash and override files
+# -------------------------------------------------------
+
+# "crash.log" = created when Terraform crashes
+# Contains debug info — no need to commit
+crash.log
+
+# "crash.*.log" = versioned crash logs
+crash.*.log
+
+# "override.tf" = local override files
+# Used to temporarily override values without changing main code
+# Should be personal/local only
+override.tf
+override.tf.json
+
+# "*_override.tf" = any file ending in _override.tf
+*_override.tf
+*_override.tf.json
+
+# -------------------------------------------------------
+# Plan output files
+# -------------------------------------------------------
+
+# "*.tfplan" = saved plan files from "terraform plan -out=file.tfplan"
+# These are binary files and can contain sensitive data
+*.tfplan
+
+# -------------------------------------------------------
+# IDE and editor files
+# -------------------------------------------------------
+
+# VS Code settings folder
+.vscode/
+
+# JetBrains IDE files (IntelliJ, GoLand, etc.)
+.idea/
+
+# Mac OS finder metadata files
+.DS_Store
+
+# -------------------------------------------------------
+# Environment and secret files
+# -------------------------------------------------------
+
+# ".env" = environment variable files (may contain AWS keys)
+.env
+.env.*
+
+# Never commit actual AWS credentials
+credentials
+*.pem
+*.key
